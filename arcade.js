@@ -1,4 +1,5 @@
 import { topScores } from "./score.js";
+import { supabase } from "./supabase.js";
 
 const CATEGORY_LABELS = {
     all: "모든 게임",
@@ -10,10 +11,9 @@ const CATEGORY_LABELS = {
 function initArcadePortal() {
     const searchInput = document.querySelector("#search-input");
     const categoryBtns = document.querySelectorAll(".category-btn");
-    const tiles = document.querySelectorAll(".tile");
+    const gameCards = document.querySelectorAll(".game-card");
     const sectionTitle = document.querySelector("#section-title");
     const emptyMessage = document.querySelector("#empty-message");
-    const refreshScoresBtn = document.querySelector("#refresh-scores-btn");
     const boardEls = {
         rps: document.querySelector("#board-rps"),
         tetris: document.querySelector("#board-tetris"),
@@ -35,51 +35,62 @@ function initArcadePortal() {
         if (!rows || rows.length === 0) {
             const li = document.createElement("li");
             li.className = "leaderboard-empty";
-            li.textContent = "아직 저장된 점수가 없습니다.";
+            li.textContent = "기록 없음";
             listEl.appendChild(li);
             return;
         }
-        rows.forEach((row) => {
+        rows.forEach((row, index) => {
             const li = document.createElement("li");
+
+            const left = document.createElement("div");
+            left.className = "tile-rank-left";
+
+            const num = document.createElement("span");
+            num.className = "tile-rank-num";
+            num.textContent = String(index + 1);
+
             const nameSpan = document.createElement("span");
+            nameSpan.className = "tile-rank-name";
             nameSpan.textContent = row.nickname;
+
+            left.append(num, nameSpan);
+
             const scoreStrong = document.createElement("strong");
+            scoreStrong.className = "tile-rank-score";
             scoreStrong.textContent = `${row.score}점`;
-            li.append(nameSpan, scoreStrong);
+
+            li.append(left, scoreStrong);
             listEl.appendChild(li);
         });
     }
 
-    async function loadAllLeaderboards() {
-        refreshScoresBtn.disabled = true;
+    async function loadBoard(game) {
+        const listEl = boardEls[game];
+        if (!listEl) return;
         try {
-            await Promise.all(
-                Object.entries(boardEls).map(async ([game, listEl]) => {
-                    try {
-                        const rows = await topScores(game);
-                        renderBoard(listEl, rows);
-                    } catch {
-                        renderBoard(listEl, [], "불러오기 실패");
-                    }
-                })
-            );
-        } finally {
-            refreshScoresBtn.disabled = false;
+            const rows = await topScores(game);
+            renderBoard(listEl, rows);
+        } catch {
+            renderBoard(listEl, [], "불러오기 실패");
         }
+    }
+
+    async function loadAllLeaderboards() {
+        await Promise.all(Object.keys(boardEls).map((game) => loadBoard(game)));
     }
 
     function applyFilter() {
         const keyword = currentQuery.trim().toLowerCase();
         let visibleCount = 0;
 
-        tiles.forEach((tile) => {
-            const category = tile.dataset.category || "";
-            const titleText = (tile.dataset.title || "").toLowerCase();
+        gameCards.forEach((card) => {
+            const category = card.dataset.category || "";
+            const titleText = (card.dataset.title || "").toLowerCase();
             const matchesCategory = currentCategory === "all" || category === currentCategory;
             const matchesQuery = !keyword || titleText.includes(keyword);
             const isVisible = matchesCategory && matchesQuery;
 
-            tile.hidden = !isVisible;
+            card.hidden = !isVisible;
             if (isVisible) {
                 visibleCount += 1;
             }
@@ -95,7 +106,34 @@ function initArcadePortal() {
             categoryBtns.forEach((item) => {
                 item.classList.toggle("active", item === btn);
             });
-            refreshScoresBtn.addEventListener("click", loadAllLeaderboards);
+            supabase
+        .channel("portal-scores-live")
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "scores" },
+            (payload) => {
+                const changedGame = payload?.new?.game || payload?.old?.game;
+                if (changedGame && boardEls[changedGame]) {
+                    loadBoard(changedGame);
+                } else {
+                    loadAllLeaderboards();
+                }
+            }
+        )
+        .subscribe();
+
+    window.addEventListener("focus", loadAllLeaderboards);
+    window.addEventListener("pageshow", loadAllLeaderboards);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    });
+    setInterval(() => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    }, 10000);
 
     applyFilter();
     loadAllLeaderboards();
@@ -104,13 +142,67 @@ function initArcadePortal() {
 
     searchInput.addEventListener("input", () => {
         currentQuery = searchInput.value;
-        refreshScoresBtn.addEventListener("click", loadAllLeaderboards);
+        supabase
+        .channel("portal-scores-live")
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "scores" },
+            (payload) => {
+                const changedGame = payload?.new?.game || payload?.old?.game;
+                if (changedGame && boardEls[changedGame]) {
+                    loadBoard(changedGame);
+                } else {
+                    loadAllLeaderboards();
+                }
+            }
+        )
+        .subscribe();
+
+    window.addEventListener("focus", loadAllLeaderboards);
+    window.addEventListener("pageshow", loadAllLeaderboards);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    });
+    setInterval(() => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    }, 10000);
 
     applyFilter();
     loadAllLeaderboards();
     });
 
-    refreshScoresBtn.addEventListener("click", loadAllLeaderboards);
+    supabase
+        .channel("portal-scores-live")
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "scores" },
+            (payload) => {
+                const changedGame = payload?.new?.game || payload?.old?.game;
+                if (changedGame && boardEls[changedGame]) {
+                    loadBoard(changedGame);
+                } else {
+                    loadAllLeaderboards();
+                }
+            }
+        )
+        .subscribe();
+
+    window.addEventListener("focus", loadAllLeaderboards);
+    window.addEventListener("pageshow", loadAllLeaderboards);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    });
+    setInterval(() => {
+        if (!document.hidden) {
+            loadAllLeaderboards();
+        }
+    }, 10000);
 
     applyFilter();
     loadAllLeaderboards();
