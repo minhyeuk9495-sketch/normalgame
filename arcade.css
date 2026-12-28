@@ -20,8 +20,34 @@ body {
     padding: 0 20px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     border-bottom: 1px solid #EAE6DF;
     background-color: #FAF8F5;
+}
+
+.ranking-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ranking-link-btn:hover {
+    background-color: #1D4ED8;
+}
+
+.ranking-link-btn:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 2px;
 }
 
 .brand {
