@@ -131,6 +131,47 @@ body {
     font-size: 15px;
 }
 
+.score-save-area {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.score-save-area[hidden] {
+    display: none;
+}
+
+.text-input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0B1024;
+    color: #F8FAFC;
+    font-family: inherit;
+    font-size: 15px;
+    width: min(220px, 100%);
+}
+
+.text-input:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 2px;
+}
+
+.text-input:disabled {
+    background-color: #1E293B;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.save-status {
+    font-size: 14px;
+    font-weight: 600;
+}
+
 .win {
     color: #4ADE80;
 }
