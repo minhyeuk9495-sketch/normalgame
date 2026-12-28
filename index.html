@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>캠퍼스 오락실</title>
     <link rel="stylesheet" href="arcade.css">
-    <script src="arcade.js" defer></script>
+    <script type="module" src="arcade.js"></script>
 </head>
 
 <body>
@@ -123,6 +123,27 @@
             </div>
 
             <p id="empty-message" class="empty-message" hidden>조건에 맞는 게임이 없습니다.</p>
+
+            <section class="leaderboard-section" aria-label="게임별 TOP 5 랭킹">
+                <div class="leaderboard-header">
+                    <h2 class="section-title">TOP 5 랭킹</h2>
+                    <button id="refresh-scores-btn" type="button" class="refresh-btn">새로고침</button>
+                </div>
+                <div class="leaderboard-grid">
+                    <article class="leaderboard-card">
+                        <h3>가위바위보</h3>
+                        <ol id="board-rps" class="leaderboard-list"></ol>
+                    </article>
+                    <article class="leaderboard-card">
+                        <h3>테트리스</h3>
+                        <ol id="board-tetris" class="leaderboard-list"></ol>
+                    </article>
+                    <article class="leaderboard-card">
+                        <h3>카드 21 (블랙잭)</h3>
+                        <ol id="board-blackjack" class="leaderboard-list"></ol>
+                    </article>
+                </div>
+            </section>
         </main>
     </div>
 </body>
