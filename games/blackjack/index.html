@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>블랙잭</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script type="module" src="script.js"></script>
 </head>
 
 <body>
@@ -30,6 +30,16 @@
 
             <section class="status-section" aria-live="polite">
                 <p id="result-message" class="status-message">새 게임을 눌러 시작하세요.</p>
+                <div id="score-save-area" class="score-save-area" hidden>
+                    <label for="nickname-input" class="sr-only">별명</label>
+                    <input id="nickname-input" type="text" class="text-input" maxlength="20" placeholder="별명 입력 (최대 20자)" aria-label="별명 입력">
+                    <button id="save-score-btn" type="button" class="btn btn-primary" disabled>점수 저장</button>
+                    <span id="save-status" class="save-status" aria-live="polite"></span>
+                    <div id="leaderboard-box" class="leaderboard-box" hidden>
+                        <h2 class="leaderboard-title">TOP 5</h2>
+                        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+                    </div>
+                </div>
             </section>
 
             <section class="hand-section player-section" aria-label="플레이어 영역">

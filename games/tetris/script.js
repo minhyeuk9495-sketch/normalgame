@@ -1,4 +1,6 @@
-import { saveScore } from "../../score.js";
+async function loadScoreModule() {
+    return import("../../score.js");
+}
 
 const COLS = 10;
 const ROWS = 20;
@@ -236,6 +238,8 @@ function initTetris() {
     const nicknameInputEl = document.querySelector("#nickname-input");
     const saveScoreBtn = document.querySelector("#save-score-btn");
     const saveStatusEl = document.querySelector("#save-status");
+    const leaderboardBoxEl = document.querySelector("#leaderboard-box");
+    const leaderboardListEl = document.querySelector("#leaderboard-list");
 
     const playerBoardCtx = document.querySelector("#player-board").getContext("2d");
     const aiBoardCtx = document.querySelector("#ai-board").getContext("2d");
@@ -522,6 +526,7 @@ function initTetris() {
         startBtn.disabled = !isReady;
         restartBtn.disabled = !isOver;
         scoreSaveAreaEl.hidden = !isOver;
+        leaderboardBoxEl.hidden = !isOver;
         nicknameInputEl.disabled = !isOver || isSavingScore || hasSavedScore;
         saveScoreBtn.disabled = !isOver || isSavingScore || hasSavedScore;
         touchBtns.forEach((btn) => {
@@ -545,6 +550,7 @@ function initTetris() {
         }
         updateControlState();
         renderAll();
+        refreshLeaderboard();
     }
 
     function stepAI() {
@@ -690,6 +696,36 @@ function initTetris() {
         });
     });
 
+    async function refreshLeaderboard() {
+        try {
+            const { topScores } = await loadScoreModule();
+            const rows = await topScores("tetris");
+            leaderboardListEl.innerHTML = "";
+            if (!rows || rows.length === 0) {
+                const li = document.createElement("li");
+                li.className = "leaderboard-empty";
+                li.textContent = "아직 저장된 점수가 없습니다.";
+                leaderboardListEl.appendChild(li);
+                return;
+            }
+            rows.forEach((row) => {
+                const li = document.createElement("li");
+                const nameSpan = document.createElement("span");
+                nameSpan.textContent = row.nickname;
+                const scoreStrong = document.createElement("strong");
+                scoreStrong.textContent = `${row.score}점`;
+                li.append(nameSpan, scoreStrong);
+                leaderboardListEl.appendChild(li);
+            });
+        } catch {
+            leaderboardListEl.innerHTML = "";
+            const li = document.createElement("li");
+            li.className = "leaderboard-empty";
+            li.textContent = "랭킹을 불러오지 못했습니다.";
+            leaderboardListEl.appendChild(li);
+        }
+    }
+
     async function handleSaveScore() {
         if (phase !== "GAME_OVER" || isSavingScore || hasSavedScore) {
             return;
@@ -700,10 +736,12 @@ function initTetris() {
         updateControlState();
 
         try {
+            const { saveScore } = await loadScoreModule();
             await saveScore(nicknameInputEl.value, "tetris", player.score);
             hasSavedScore = true;
             saveStatusEl.textContent = "점수가 저장되었습니다!";
             saveStatusEl.classList.add("win");
+            await refreshLeaderboard();
         } catch (error) {
             saveStatusEl.textContent = error?.message || "점수 저장에 실패했습니다.";
             saveStatusEl.classList.add("lose");

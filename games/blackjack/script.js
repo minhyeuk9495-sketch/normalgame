@@ -1,3 +1,7 @@
+async function loadScoreModule() {
+    return import("../../score.js");
+}
+
 const SUITS = [
     { key: "spade", symbol: "♠", isRed: false },
     { key: "heart", symbol: "♥", isRed: true },
@@ -111,9 +115,18 @@ function initBlackjack() {
     const playerScoreEl = document.querySelector("#player-score");
     const playerCardsEl = document.querySelector("#player-cards");
     const resultMessageEl = document.querySelector("#result-message");
+    const scoreSaveAreaEl = document.querySelector("#score-save-area");
+    const nicknameInputEl = document.querySelector("#nickname-input");
+    const saveScoreBtn = document.querySelector("#save-score-btn");
+    const saveStatusEl = document.querySelector("#save-status");
+    const leaderboardBoxEl = document.querySelector("#leaderboard-box");
+    const leaderboardListEl = document.querySelector("#leaderboard-list");
     const hitBtn = document.querySelector("#hit-btn");
     const standBtn = document.querySelector("#stand-btn");
     const newGameBtn = document.querySelector("#new-game-btn");
+
+    let isSavingScore = false;
+    let hasSavedScore = false;
 
     function isDealerHoleHidden() {
         if (state.phase === "PLAYER_TURN") {
@@ -154,10 +167,16 @@ function initBlackjack() {
         const isPlayerTurn = state.phase === "PLAYER_TURN" && !state.isBusy;
         const isFinishedOrReady =
             (state.phase === "READY" || state.phase === "RESULT") && !state.isBusy;
+        const isFinished = state.phase === "RESULT";
 
         hitBtn.disabled = !isPlayerTurn;
         standBtn.disabled = !isPlayerTurn;
         newGameBtn.disabled = !isFinishedOrReady;
+
+        scoreSaveAreaEl.hidden = !isFinished;
+        leaderboardBoxEl.hidden = !isFinished;
+        nicknameInputEl.disabled = !isFinished || isSavingScore || hasSavedScore;
+        saveScoreBtn.disabled = !isFinished || isSavingScore || hasSavedScore;
     }
 
     function finishGame(message, type) {
@@ -166,6 +185,7 @@ function initBlackjack() {
         state.resultType = type;
         state.isBusy = false;
         render();
+        refreshLeaderboard();
     }
 
     function judgeFinalHands() {
@@ -196,6 +216,10 @@ function initBlackjack() {
             return;
         }
         state.isBusy = true;
+        isSavingScore = false;
+        hasSavedScore = false;
+        saveStatusEl.textContent = "";
+        saveStatusEl.classList.remove("win", "lose", "draw");
         state.deck = createShuffledDeck();
         state.playerHand = [drawCard(), drawCard()].filter(Boolean);
         state.dealerHand = [drawCard(), drawCard()].filter(Boolean);
@@ -263,9 +287,69 @@ function initBlackjack() {
         judgeFinalHands();
     }
 
+    function getSaveableScore() {
+        return state.resultType === "win" ? calculateScore(state.playerHand) : 0;
+    }
+
+    async function refreshLeaderboard() {
+        try {
+            const { topScores } = await loadScoreModule();
+            const rows = await topScores("blackjack");
+            leaderboardListEl.innerHTML = "";
+            if (!rows || rows.length === 0) {
+                const li = document.createElement("li");
+                li.className = "leaderboard-empty";
+                li.textContent = "아직 저장된 점수가 없습니다.";
+                leaderboardListEl.appendChild(li);
+                return;
+            }
+            rows.forEach((row) => {
+                const li = document.createElement("li");
+                const nameSpan = document.createElement("span");
+                nameSpan.textContent = row.nickname;
+                const scoreStrong = document.createElement("strong");
+                scoreStrong.textContent = `${row.score}점`;
+                li.append(nameSpan, scoreStrong);
+                leaderboardListEl.appendChild(li);
+            });
+        } catch {
+            leaderboardListEl.innerHTML = "";
+            const li = document.createElement("li");
+            li.className = "leaderboard-empty";
+            li.textContent = "랭킹을 불러오지 못했습니다.";
+            leaderboardListEl.appendChild(li);
+        }
+    }
+
+    async function handleSaveScore() {
+        if (state.phase !== "RESULT" || isSavingScore || hasSavedScore) {
+            return;
+        }
+        isSavingScore = true;
+        saveStatusEl.textContent = "저장 중...";
+        saveStatusEl.classList.remove("win", "lose", "draw");
+        render();
+
+        try {
+            const { saveScore } = await loadScoreModule();
+            await saveScore(nicknameInputEl.value, "blackjack", getSaveableScore());
+            hasSavedScore = true;
+            saveStatusEl.textContent = "점수가 저장되었습니다!";
+            saveStatusEl.classList.add("win");
+            await refreshLeaderboard();
+        } catch (error) {
+            saveStatusEl.textContent = error?.message || "점수 저장에 실패했습니다.";
+            saveStatusEl.classList.add("lose");
+        } finally {
+            isSavingScore = false;
+            render();
+        }
+    }
+
     hitBtn.addEventListener("click", handleHit);
     standBtn.addEventListener("click", handleStand);
     newGameBtn.addEventListener("click", startNewGame);
+    saveScoreBtn.addEventListener("click", handleSaveScore);
 
     render();
 }

@@ -172,6 +172,44 @@ body {
     font-weight: 600;
 }
 
+.leaderboard-box {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background-color: #0B1024;
+    border: 1px solid #1E2B4D;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.leaderboard-title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #38BDF8;
+}
+
+.leaderboard-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: #E2E8F0;
+}
+
+.leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.leaderboard-empty {
+    list-style: none;
+    margin-left: -20px;
+    color: #94A3B8;
+}
+
 .win {
     color: #4ADE80;
 }
