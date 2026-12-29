@@ -1,0 +1,95 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    font: 16px/1.5 system-ui, sans-serif;
+    background: #f2f5f0;
+    color: #233b30;
+}
+
+main {
+    max-width: 760px;
+    margin: auto;
+}
+
+a {
+    color: #185747;
+}
+
+.join,
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+input,
+button {
+    font: inherit;
+    border: 1px solid #7b9b8e;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: white;
+}
+
+input {
+    width: 130px;
+}
+
+button {
+    background: #24644f;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.boards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+article {
+    text-align: center;
+    background: #dbe8dc;
+    border-radius: 14px;
+    padding: 10px;
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    background: #152f2a;
+    border-radius: 6px;
+}
+
+#status,
+#result {
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+@media(max-width:440px) {
+    body {
+        padding: 8px
+    }
+
+    article {
+        padding: 4px
+    }
+}

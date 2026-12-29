@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>블록 릴레이 · 2인 대전</title>
+    <link rel="stylesheet" href="duel.css">
+    <script type="module" src="duel.js"></script>
+</head>
+
+<body>
+    <main>
+        <nav><a href="../../index.html">홈</a> ·
+            <a href="index.html">기존 1인용</a> ·
+            <a href="../../lobby.html">채팅방</a>
+        </nav>
+        <h1>블록 릴레이 · 2인 대전</h1>
+        <section class="join">
+            <label>별명 <input id="name" maxlength="20"></label>
+            <button id="create" type="button">1P 방 만들기</button>
+            <label>방 코드 <input id="code" maxlength="8"></label>
+            <button id="join" type="button">2P 입장</button>
+            <button id="ready" type="button" disabled>준비</button>
+            <button id="leave" type="button" disabled>퇴장</button>
+        </section>
+        <p id="status" role="status">별명을 입력하세요.</p>
+        <p id="players">1P / 2P 대기 중</p>
+        <section class="boards">
+            <article>
+                <h2>내 보드</h2><canvas id="mine" width="192" height="336" aria-label="내 블록 보드"></canvas>
+                <p id="myScore">점수 0</p>
+            </article>
+            <article>
+                <h2>상대 보드</h2><canvas id="other" width="192" height="336" aria-label="상대 블록 보드"></canvas>
+                <p id="theirScore">점수 0</p>
+            </article>
+        </section>
+        <p id="result" role="status">경기를 준비하세요.</p>
+        <section class="controls" aria-label="내 블록 조작">
+            <button type="button" data-move="left">←</button>
+            <button type="button" data-move="right">→</button>
+            <button type="button" data-move="turn">회전</button>
+            <button type="button" data-move="down">↓</button>
+            <button type="button" data-move="drop">즉시 낙하</button>
+        </section>
+        <p>방 코드는 실습용이며 비밀번호가 아닙니다.</p>
+    </main>
+</body>
+
+</html>

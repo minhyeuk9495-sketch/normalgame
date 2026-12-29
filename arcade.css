@@ -252,6 +252,30 @@ body {
     gap: 10px;
 }
 
+.card-duel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: #24644F;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.card-duel-btn:hover {
+    background-color: #1B4D3C;
+}
+
+.card-duel-btn:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 2px;
+}
+
 .tile-ranking {
     background-color: #FFFFFF;
     border: 1px solid #EAE6DF;
