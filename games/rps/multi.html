@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>가위바위보 2인 대전</title>
+    <link rel="stylesheet" href="multi.css">
+    <script type="module" src="multi.js"></script>
+</head>
+
+<body>
+    <main>
+        <a href="../../index.html">← 홈</a> ·
+        <a href="../../lobby.html">채팅방</a> ·
+        <a href="index.html">1인용 게임</a>
+        <h1>가위바위보 2인 대전</h1>
+        <section class="join">
+            <label>별명 <input id="name" maxlength="20"></label>
+            <label>방 이름 <input id="room-title" maxlength="30" placeholder="가위바위보 대전"></label>
+            <button id="create" type="button">새 방 만들기 (1P)</button>
+            <label>방 코드 <input id="room" maxlength="8"></label>
+            <button id="join" type="button">방 입장 (2P)</button>
+            <button id="leave" type="button" disabled>퇴장 / 새 방</button>
+        </section>
+        <section aria-label="대전 대기방">
+            <h2>대전방 목록</h2>
+            <button id="room-refresh" type="button">새로고침</button>
+            <p id="room-list-status" role="status"></p>
+            <ul id="room-list"></ul>
+        </section>
+        <p id="code">방 코드: -</p>
+        <p id="status" role="status">방을 만들거나 입장하세요.</p>
+        <section class="score">
+            <article>
+                <h2 id="p1">1P</h2><strong id="s1">0</strong>
+            </article>
+            <article>
+                <h2 id="p2">2P</h2><strong id="s2">0</strong>
+            </article>
+        </section>
+        <h2 id="round">라운드 1 / 5</h2>
+        <section class="choices" aria-label="나의 선택">
+            <button type="button" data-choice="scissors" disabled>✌️ 가위</button>
+            <button type="button" data-choice="rock" disabled>✊ 바위</button>
+            <button type="button" data-choice="paper" disabled>✋ 보</button>
+        </section>
+        <p id="result" role="status">두 참가자를 기다립니다.</p>
+        <ol id="history" aria-label="라운드 결과"></ol>
+        <p>수업용 공개 방입니다. 개인 정보는 사용하지 마세요.</p>
+    </main>
+</body>
+
+</html>

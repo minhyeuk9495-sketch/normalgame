@@ -16,14 +16,30 @@ body {
 }
 
 .topbar {
-    height: 60px;
-    padding: 0 20px;
+    min-height: 60px;
+    padding: 10px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
     border-bottom: 1px solid #EAE6DF;
     background-color: #FAF8F5;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.duel-link {
+    background-color: #1D4ED8;
+}
+
+.duel-link:hover {
+    background-color: #1E40AF;
 }
 
 .chat-link {
