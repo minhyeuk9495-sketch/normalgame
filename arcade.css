@@ -20,8 +20,35 @@ body {
     padding: 0 20px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     border-bottom: 1px solid #EAE6DF;
     background-color: #FAF8F5;
+}
+
+.chat-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.chat-link:hover {
+    background-color: #1E293B;
+}
+
+.chat-link:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 2px;
 }
 
 .brand {

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>웹 오락실 채팅방</title>
+    <link rel="stylesheet" href="lobby.css">
+    <script type="module" src="lobby.js"></script>
+</head>
+
+<body>
+    <main class="room">
+        <a href="index.html">← 오락실 홈</a>
+        <h1>실시간 채팅방</h1>
+        <p id="status" role="status">입장 전</p>
+        <form id="join-form">
+            <label>별명 <input id="nickname" maxlength="20" placeholder="학생A" required></label>
+            <label>방 이름 <input id="room-title" maxlength="30" placeholder="조별 채팅방"></label>
+            <label>정원 <input id="capacity" type="number" min="2" max="20" value="10"></label>
+            <button id="create" type="button">새 방 만들기</button>
+            <label>방 코드 <input id="room" maxlength="8" placeholder="8자리"></label>
+            <button id="join" type="submit">코드로 입장</button>
+            <button id="leave" type="button" disabled>퇴장</button>
+        </form>
+        <section aria-label="채팅 대기방">
+            <h2>채팅방 목록</h2>
+            <button id="room-refresh" type="button">새로고침</button>
+            <p id="room-list-status" role="status"></p>
+            <ul id="room-list"></ul>
+        </section>
+        <p id="room-info">현재 방: -</p>
+        <section class="layout">
+            <aside>
+                <h2 id="member-count">접속자 0명</h2>
+                <ul id="members"></ul>
+                <button id="ready" type="button" disabled>게임 준비</button>
+            </aside>
+            <section class="chat">
+                <h2>대화</h2>
+                <ul id="messages" role="log" aria-label="대화 목록"></ul>
+                <form id="chat-form">
+                    <label for="message">메시지</label>
+                    <input id="message" maxlength="200" placeholder="메시지를 입력하세요" disabled required>
+                    <button id="send" type="submit" disabled>전송</button>
+                </form>
+            </section>
+        </section>
+        <p class="note">공개 실습방입니다. 개인정보를 입력하지 마세요.
+            대화는 저장되지 않습니다.</p>
+    </main>
+</body>
+
+</html>
