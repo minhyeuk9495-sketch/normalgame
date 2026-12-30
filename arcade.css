@@ -34,6 +34,31 @@ body {
     gap: 8px;
 }
 
+.member-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.member-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background-color: #EFECE6;
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+button.chat-link {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .duel-link {
     background-color: #1D4ED8;
 }

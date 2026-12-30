@@ -7,6 +7,7 @@
     <title>캠퍼스 오락실</title>
     <link rel="stylesheet" href="arcade.css">
     <script type="module" src="arcade.js"></script>
+    <script type="module" src="lib/member-nav.js"></script>
 </head>
 
 <body>
@@ -16,6 +17,13 @@
             <h1>캠퍼스 오락실</h1>
         </div>
         <div class="topbar-actions">
+            <div id="member-nav" class="member-nav" aria-label="회원 메뉴">
+                <a class="chat-link member-guest" href="auth/signup.html">회원가입</a>
+                <a class="chat-link member-guest" href="auth/login.html">로그인</a>
+                <span id="member-badge" class="member-badge" hidden></span>
+                <a id="member-profile-link" class="chat-link member-user" href="auth/profile.html" hidden>마이페이지</a>
+                <button id="member-logout-btn" class="chat-link member-user" type="button" hidden>로그아웃</button>
+            </div>
             <a class="chat-link duel-link" href="games/rps/multi.html">⚔️ 2인 대전</a>
             <a class="chat-link" href="lobby.html">💬 채팅방 입장</a>
         </div>

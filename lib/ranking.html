@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TOP 5 랭킹</title>
+    <link rel="stylesheet" href="ranking.css">
+    <script type="module" src="raknking.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <a href="index.html" class="back-link">← 홈으로</a>
+
+        <section class="ranking-card" aria-label="게임별 TOP 5 랭킹">
+            <header class="ranking-header">
+                <h1>TOP 5 랭킹</h1>
+                <div class="controls">
+                    <label for="game" class="sr-only" hidden>게임 선택</label>
+                    <select id="game" class="select-input" aria-label="게임 선택">
+                        <option value="rps">가위바위보</option>
+                        <option value="tetris">테트리스</option>
+                        <option value="blackjack">블랙잭</option>
+                    </select>
+                    <button id="refresh" type="button" class="refresh-btn">새로고침</button>
+                </div>
+            </header>
+
+            <p id="status" class="status-box" aria-live="polite"></p>
+            <ol id="list" class="ranking-list"></ol>
+        </section>
+    </main>
+</body>
+
+</html>

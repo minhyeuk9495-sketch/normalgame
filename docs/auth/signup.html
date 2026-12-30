@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>회원가입</title>
+    <link rel="stylesheet" href="auth.css">
+    <script type="module" src="signup.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>회원가입</h1>
+        <p>가상 이름과 가상 생년월일을 사용하세요.</p>
+        <form id="signup">
+            <label>ID<input id="id" required maxlength="20" autocomplete="username"></label>
+            <label>이름<input id="name" required maxlength="20"></label>
+            <label>생년월일<input id="birth" type="date" required></label>
+            <label>비밀번호<input id="password" type="password" required minlength="12" autocomplete="new-password"></label>
+            <button>회원가입</button>
+        </form>
+        <p id="status" role="status"></p>
+        <section id="receipt" hidden>
+            <p><a href="login.html">로그인으로 이동</a></p>
+            <p><a href="profile.html">프로필 확인 또는 완료</a></p>
+        </section>
+        <a href="login.html">로그인</a>
+    </main>
+</body>
+
+</html>

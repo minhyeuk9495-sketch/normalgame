@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>연결 확인</title>
+<p id="status">연결 중</p>
+<script type="module">
+    import { supabase } from "./lib/supabase.js";
+    const { data, error } = await supabase.from("scores").select("nickname,score").limit(1);
+    document.querySelector("#status").textContent = error ? error.message : "연결 성공: " + data.length + "개";
+</script>
+
+</html>
