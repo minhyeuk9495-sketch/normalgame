@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>마이페이지</title>
+    <link rel="stylesheet" href="auth.css">
+    <script type="module" src="profile.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>마이페이지</h1>
+        <form id="profile" hidden>
+            <label>ID<input id="id" readonly></label>
+            <label>이름<input id="name" required maxlength="20"></label>
+            <label>생년월일<input id="birth" type="date" required></label>
+            <button>저장</button>
+        </form>
+        <p id="status" role="status">확인 중</p>
+        <section>
+            <h2>내 게임 기록</h2>
+            <ul id="my-scores">
+                <li>67장에서 연결합니다.</li>
+            </ul>
+        </section>
+        <a href="../index.html">홈</a>
+    </main>
+</body>
+
+</html>
