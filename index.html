@@ -24,10 +24,18 @@
                 <a id="member-profile-link" class="chat-link member-user" href="auth/profile.html" hidden>마이페이지</a>
                 <button id="member-logout-btn" class="chat-link member-user" type="button" hidden>로그아웃</button>
             </div>
-            <a class="chat-link duel-link" href="games/rps/multi.html">⚔️ 2인 대전</a>
-            <a class="chat-link" href="lobby.html">💬 채팅방 입장</a>
+            <a class="chat-link duel-link" href="games/rps/multi.html" data-requires-auth="true" data-menu-label="가위바위보 2인 대전">⚔️ 가위바위보 2인 대전</a>
+            <a class="chat-link" href="lobby.html" data-requires-auth="true" data-menu-label="채팅방 입장">💬 채팅방 입장</a>
         </div>
     </header>
+
+    <div id="member-guard-notice" class="member-guard-notice" role="status" aria-live="polite" hidden>
+        <span id="member-guard-text"></span>
+        <div class="member-guard-actions">
+            <a class="chat-link" href="auth/login.html">로그인하기</a>
+            <a class="chat-link duel-link" href="auth/signup.html">회원가입</a>
+        </div>
+    </div>
 
     <div class="portal-layout">
         <aside class="sidebar" aria-label="게임 탐색">
@@ -118,7 +126,7 @@
                             <p>퍼즐 · 1:1 AI 대전</p>
                         </div>
                     </a>
-                    <a class="card-duel-btn" href="games/tetris/duel.html">🧱 블록 릴레이 2인 대전 입장</a>
+                    <a class="card-duel-btn" href="games/tetris/duel.html" data-requires-auth="true" data-menu-label="블록 릴레이 2인 대전">🧱 블록 릴레이 2인 대전 입장</a>
                     <div class="tile-ranking" aria-label="테트리스 실시간 랭킹">
                         <div class="tile-ranking-head">
                             <span>TOP 5 랭킹</span>
