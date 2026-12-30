@@ -127,6 +127,7 @@ function initBlackjack() {
 
     let isSavingScore = false;
     let hasSavedScore = false;
+    let currentMatchId = crypto.randomUUID();
 
     function isDealerHoleHidden() {
         if (state.phase === "PLAYER_TURN") {
@@ -218,6 +219,7 @@ function initBlackjack() {
         state.isBusy = true;
         isSavingScore = false;
         hasSavedScore = false;
+        currentMatchId = crypto.randomUUID();
         saveStatusEl.textContent = "";
         saveStatusEl.classList.remove("win", "lose", "draw");
         state.deck = createShuffledDeck();
@@ -331,8 +333,8 @@ function initBlackjack() {
         render();
 
         try {
-            const { saveScore } = await loadScoreModule();
-            await saveScore(nicknameInputEl.value, "blackjack", getSaveableScore());
+            const { saveMemberScore } = await import("../../lib/member-scores.js");
+            await saveMemberScore("blackjack", getSaveableScore(), currentMatchId);
             hasSavedScore = true;
             saveStatusEl.textContent = "점수가 저장되었습니다!";
             saveStatusEl.classList.add("win");

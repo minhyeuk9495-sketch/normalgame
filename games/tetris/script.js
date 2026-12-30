@@ -267,6 +267,7 @@ function initTetris() {
     let aiTickAcc = 0;
     let isSavingScore = false;
     let hasSavedScore = false;
+    let currentMatchId = crypto.randomUUID();
 
     function spawnPiece(side) {
         if (!side.nextType) {
@@ -632,6 +633,7 @@ function initTetris() {
         phase = "PLAYING";
         isSavingScore = false;
         hasSavedScore = false;
+        currentMatchId = crypto.randomUUID();
         saveStatusEl.textContent = "";
         saveStatusEl.classList.remove("win", "lose");
         statusMessageEl.classList.remove("win", "lose");
@@ -736,8 +738,8 @@ function initTetris() {
         updateControlState();
 
         try {
-            const { saveScore } = await loadScoreModule();
-            await saveScore(nicknameInputEl.value, "tetris", player.score);
+            const { saveMemberScore } = await import("../../lib/member-scores.js");
+            await saveMemberScore("tetris", player.score, currentMatchId);
             hasSavedScore = true;
             saveStatusEl.textContent = "점수가 저장되었습니다!";
             saveStatusEl.classList.add("win");

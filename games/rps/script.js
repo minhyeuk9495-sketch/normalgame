@@ -138,10 +138,12 @@ function initGame() {
 
     let isSavingScore = false;
     let hasSavedScore = false;
+    let currentMatchId = crypto.randomUUID();
 
     function resetSaveState() {
         isSavingScore = false;
         hasSavedScore = false;
+        currentMatchId = crypto.randomUUID();
         saveStatusEl.textContent = "";
         saveStatusEl.classList.remove("win", "lose", "draw");
     }
@@ -312,8 +314,8 @@ function initGame() {
         render();
 
         try {
-            const { saveScore } = await loadScoreModule();
-            await saveScore(nicknameInputEl.value, "rps", gameState.wins);
+            const { saveMemberScore } = await import("../../lib/member-scores.js");
+            await saveMemberScore("rps", gameState.wins, currentMatchId);
             hasSavedScore = true;
             saveStatusEl.textContent = "점수가 저장되었습니다!";
             saveStatusEl.classList.add("win");
